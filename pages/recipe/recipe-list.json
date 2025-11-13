@@ -1,0 +1,6 @@
+{
+  "usingComponents": {},
+  "navigationBarTitleText": "菜谱列表",
+  "enablePullDownRefresh": true,
+  "backgroundColor": "#f8f9fa"
+}

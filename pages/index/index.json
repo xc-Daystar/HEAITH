@@ -1,0 +1,6 @@
+{
+  "usingComponents": {},
+  "navigationBarTitleText": "智能菜谱推荐",
+  "enablePullDownRefresh": true,
+  "backgroundColor": "#f8f9fa"
+}

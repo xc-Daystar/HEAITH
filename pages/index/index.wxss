@@ -1,0 +1,326 @@
+/* pages/index/index.wxss */
+
+.container {
+  padding: 20rpx;
+  background-color: #f8f9fa;
+  min-height: 100vh;
+}
+
+/* 用户头部样式 */
+.user-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 20rpx;
+  padding: 40rpx 30rpx;
+  margin-bottom: 30rpx;
+  color: white;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  margin-bottom: 30rpx;
+}
+
+.avatar {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  border: 4rpx solid rgba(255, 255, 255, 0.3);
+}
+
+.user-detail {
+  margin-left: 30rpx;
+  flex: 1;
+}
+
+.username {
+  font-size: 36rpx;
+  font-weight: bold;
+  display: block;
+  margin-bottom: 10rpx;
+}
+
+.welcome {
+  font-size: 28rpx;
+  opacity: 0.9;
+}
+
+.health-status {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 15rpx;
+  padding: 30rpx;
+}
+
+.health-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.health-item .label {
+  font-size: 26rpx;
+  margin-bottom: 15rpx;
+}
+
+.health-item .value {
+  font-size: 32rpx;
+  font-weight: bold;
+  margin-bottom: 15rpx;
+}
+
+.progress {
+  background: rgba(255, 255, 255, 0.3);
+  height: 12rpx;
+  border-radius: 6rpx;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  background: #ffd700;
+  border-radius: 6rpx;
+  transition: width 0.3s ease;
+}
+
+/* 游客头部样式 */
+.guest-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 20rpx;
+  padding: 60rpx 30rpx;
+  margin-bottom: 30rpx;
+  text-align: center;
+  color: white;
+}
+
+.guest-title {
+  font-size: 42rpx;
+  font-weight: bold;
+  display: block;
+  margin-bottom: 20rpx;
+}
+
+.guest-desc {
+  font-size: 28rpx;
+  opacity: 0.9;
+  display: block;
+  margin-bottom: 40rpx;
+}
+
+.login-btn {
+  background: rgba(255, 255, 255, 0.2);
+  border: 2rpx solid rgba(255, 255, 255, 0.5);
+  color: white;
+  border-radius: 50rpx;
+  padding: 20rpx 60rpx;
+  font-size: 28rpx;
+}
+
+/* 快捷功能入口 */
+.quick-actions {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 40rpx;
+}
+
+.action-item {
+  background: white;
+  border-radius: 20rpx;
+  padding: 30rpx 20rpx;
+  text-align: center;
+  flex: 1;
+  margin: 0 10rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.06);
+}
+
+.action-icon {
+  font-size: 60rpx;
+  display: block;
+  margin-bottom: 15rpx;
+}
+
+.action-text {
+  font-size: 24rpx;
+  color: #666;
+}
+
+/* 区域样式 */
+.section {
+  background: white;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.06);
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.section-more {
+  font-size: 26rpx;
+  color: #999;
+}
+
+/* 推荐菜谱滚动 */
+.recommend-scroll {
+  white-space: nowrap;
+}
+
+.recommend-list {
+  display: inline-flex;
+}
+
+.recipe-card {
+  display: inline-block;
+  width: 280rpx;
+  margin-right: 20rpx;
+  background: #f8f9fa;
+  border-radius: 15rpx;
+  overflow: hidden;
+}
+
+.recipe-image {
+  width: 100%;
+  height: 200rpx;
+}
+
+.recipe-info {
+  padding: 20rpx;
+}
+
+.recipe-name {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333;
+  display: block;
+  margin-bottom: 15rpx;
+}
+
+.recipe-tags {
+  margin-bottom: 15rpx;
+}
+
+.tag {
+  display: inline-block;
+  background: #e9ecef;
+  color: #666;
+  font-size: 20rpx;
+  padding: 4rpx 12rpx;
+  border-radius: 12rpx;
+  margin-right: 8rpx;
+}
+
+.recipe-meta {
+  display: flex;
+  justify-content: space-between;
+}
+
+.meta-item {
+  font-size: 22rpx;
+  color: #999;
+}
+
+/* 饮食进度 */
+.diet-progress {
+  
+}
+
+.nutrient-item {
+  margin-bottom: 30rpx;
+}
+
+.nutrient-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15rpx;
+}
+
+.nutrient-name {
+  font-size: 28rpx;
+  color: #333;
+}
+
+.nutrient-value {
+  font-size: 26rpx;
+  color: #666;
+}
+
+.nutrient-grid {
+  display: flex;
+  justify-content: space-around;
+  background: #f8f9fa;
+  border-radius: 15rpx;
+  padding: 30rpx 20rpx;
+}
+
+.nutrient-cell {
+  text-align: center;
+}
+
+.cell-value {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.cell-label {
+  font-size: 24rpx;
+  color: #999;
+}
+
+/* 智能提醒 */
+.reminder-list {
+  
+}
+
+.reminder-item {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.reminder-item:last-child {
+  border-bottom: none;
+}
+
+.reminder-icon {
+  font-size: 40rpx;
+  margin-right: 20rpx;
+}
+
+.reminder-content {
+  flex: 1;
+}
+
+.reminder-title {
+  font-size: 28rpx;
+  color: #333;
+  display: block;
+  margin-bottom: 5rpx;
+}
+
+.reminder-desc {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.reminder-action {
+  
+}
+
+.action-text {
+  color: #667eea;
+  font-size: 26rpx;
+}

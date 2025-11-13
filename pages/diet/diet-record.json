@@ -1,0 +1,6 @@
+{
+  "usingComponents": {
+    "camera": "plugin://camera/camera"
+  },
+  "navigationBarTitleText": "饮食记录"
+}

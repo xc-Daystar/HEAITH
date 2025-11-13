@@ -1,0 +1,151 @@
+<!--pages/recipe/recipe-list.wxml-->
+<view class="container">
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <view class="search-input">
+      <input 
+        class="search-input-field" 
+        placeholder="搜索菜谱、食材..." 
+        bindinput="onSearchInput"
+        value="{{searchKeyword}}"
+      />
+      <view class="search-icon">🔍</view>
+    </view>
+    <view class="filter-btn" bindtap="showFilterPanel">
+      <text class="filter-text">筛选</text>
+      <text class="filter-icon">⚙️</text>
+    </view>
+  </view>
+
+  <!-- 筛选面板 -->
+  <view class="filter-panel" wx:if="{{showFilter}}">
+    <view class="filter-section">
+      <text class="filter-title">菜系</text>
+      <scroll-view class="filter-tags" scroll-x="true">
+        <view class="filter-tag-list">
+          <text 
+            class="filter-tag {{item.selected ? 'active' : ''}}" 
+            wx:for="{{cuisineTypes}}" 
+            wx:key="id"
+            bindtap="toggleCuisine"
+            data-id="{{item.id}}"
+          >
+            {{item.name}}
+          </text>
+        </view>
+      </scroll-view>
+    </view>
+
+    <view class="filter-section">
+      <text class="filter-title">烹饪时间</text>
+      <view class="time-range">
+        <text class="time-label">{{timeRange[0]}}分钟</text>
+        <slider 
+          min="5" 
+          max="120" 
+          step="5" 
+          value="{{timeRange[1]}}" 
+          bindchange="onTimeChange"
+          show-value
+        />
+        <text class="time-label">{{timeRange[1]}}分钟</text>
+      </view>
+    </view>
+
+    <view class="filter-section">
+      <text class="filter-title">难度</text>
+      <view class="difficulty-tags">
+        <text 
+          class="difficulty-tag {{item.selected ? 'active' : ''}}" 
+          wx:for="{{difficultyLevels}}" 
+          wx:key="id"
+          bindtap="toggleDifficulty"
+          data-id="{{item.id}}"
+        >
+          {{item.name}}
+        </text>
+      </view>
+    </view>
+
+    <view class="filter-actions">
+      <button class="filter-reset" bindtap="resetFilters">重置</button>
+      <button class="filter-apply" bindtap="applyFilters">应用</button>
+    </view>
+  </view>
+
+  <!-- 分类标签 -->
+  <scroll-view class="category-scroll" scroll-x="true">
+    <view class="category-list">
+      <text 
+        class="category-tag {{item.active ? 'active' : ''}}" 
+        wx:for="{{categories}}" 
+        wx:key="id"
+        bindtap="switchCategory"
+        data-id="{{item.id}}"
+      >
+        {{item.name}}
+      </text>
+    </view>
+  </scroll-view>
+
+  <!-- 菜谱列表 -->
+  <view class="recipe-list">
+    <view 
+      class="recipe-item" 
+      wx:for="{{recipeList}}" 
+      wx:key="id"
+      bindtap="goToRecipeDetail"
+      data-id="{{item.id}}"
+    >
+      <image class="recipe-image" src="{{item.image}}" mode="aspectFill" lazy-load="true"></image>
+      <view class="recipe-content">
+        <view class="recipe-header">
+          <text class="recipe-name">{{item.name}}</text>
+          <view class="recipe-actions">
+            <view class="action-btn {{item.collected ? 'collected' : ''}}" bindtap="toggleCollect" data-id="{{item.id}}">
+              <text class="action-icon">{{item.collected ? '❤️' : '🤍'}}</text>
+            </view>
+          </view>
+        </view>
+        
+        <view class="recipe-meta">
+          <text class="meta-item">⏱️ {{item.cookingTime}}分钟</text>
+          <text class="meta-item">🔥 {{item.calories}}kcal</text>
+          <text class="meta-item">👨‍🍳 {{item.difficulty}}</text>
+        </view>
+
+        <view class="recipe-tags">
+          <text class="tag" wx:for="{{item.tags}}" wx:key="*this">{{item}}</text>
+        </view>
+
+        <view class="recipe-ingredients">
+          <text class="ingredients-label">主要食材：</text>
+          <text class="ingredients-text">{{item.ingredients.join('、')}}</text>
+        </view>
+
+        <view class="recipe-stats">
+          <text class="stat-item">👍 {{item.likes}}</text>
+          <text class="stat-item">👁️ {{item.views}}</text>
+          <text class="stat-item">💬 {{item.comments}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 加载更多 -->
+  <view class="load-more" wx:if="{{hasMore}}" bindtap="loadMore">
+    <text class="load-text">加载更多</text>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{recipeList.length === 0 && !loading}}">
+    <view class="empty-icon">🍳</view>
+    <text class="empty-text">暂无相关菜谱</text>
+    <text class="empty-desc">换个筛选条件试试吧</text>
+  </view>
+
+  <!-- 加载状态 -->
+  <view class="loading-state" wx:if="{{loading}}">
+    <text class="loading-text">加载中...</text>
+  </view>
+</view>

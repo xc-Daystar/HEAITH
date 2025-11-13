@@ -1,0 +1,417 @@
+/* pages/diet/diet-record.wxss */
+
+.container {
+  min-height: 100vh;
+  background: #F5F5F5;
+  padding: 0;
+}
+
+/* 日期头部样式 */
+.date-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 32rpx;
+  background: #FFFFFF;
+  border-bottom: 1rpx solid #F0F0F0;
+}
+
+.date-picker {
+  display: flex;
+  align-items: center;
+  gap: 32rpx;
+}
+
+.date-btn {
+  font-size: 32rpx;
+  color: #FF6B6B;
+  padding: 16rpx;
+}
+
+.date-text {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333333;
+}
+
+.today-btn {
+  font-size: 28rpx;
+  color: #FF6B6B;
+  padding: 16rpx 24rpx;
+  background: rgba(255, 107, 107, 0.1);
+  border-radius: 20rpx;
+}
+
+/* 饮食统计样式 */
+.diet-summary {
+  display: flex;
+  background: #FFFFFF;
+  padding: 32rpx;
+  border-bottom: 1rpx solid #F0F0F0;
+}
+
+.summary-item {
+  flex: 1;
+  text-align: center;
+}
+
+.summary-value {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #FF6B6B;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.summary-label {
+  font-size: 22rpx;
+  color: #999999;
+}
+
+/* 进度条样式 */
+.progress-section {
+  background: #FFFFFF;
+  padding: 32rpx;
+  border-bottom: 1rpx solid #F0F0F0;
+}
+
+.progress-item {
+  margin-bottom: 24rpx;
+}
+
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.progress-label {
+  font-size: 28rpx;
+  color: #333333;
+  font-weight: bold;
+}
+
+.progress-value {
+  font-size: 24rpx;
+  color: #666666;
+}
+
+.progress-bar {
+  height: 12rpx;
+  background: #F0F0F0;
+  border-radius: 6rpx;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: #FF6B6B;
+  border-radius: 6rpx;
+  transition: width 0.3s ease;
+}
+
+/* 餐次标签样式 */
+.meal-tabs {
+  display: flex;
+  background: #FFFFFF;
+  border-bottom: 1rpx solid #F0F0F0;
+}
+
+.meal-tab {
+  flex: 1;
+  text-align: center;
+  padding: 24rpx;
+  font-size: 28rpx;
+  color: #666666;
+  border-bottom: 4rpx solid transparent;
+  transition: all 0.3s ease;
+}
+
+.meal-tab.active {
+  color: #FF6B6B;
+  border-bottom-color: #FF6B6B;
+}
+
+/* 餐次内容样式 */
+.meal-content {
+  background: #FFFFFF;
+  min-height: 400rpx;
+}
+
+/* 食物列表样式 */
+.food-list {
+  padding: 0 32rpx;
+}
+
+.food-item {
+  display: flex;
+  align-items: center;
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid #F8F8F8;
+}
+
+.food-item:last-child {
+  border-bottom: none;
+}
+
+.food-info {
+  flex: 1;
+  margin-right: 20rpx;
+}
+
+.food-name {
+  font-size: 28rpx;
+  color: #333333;
+  font-weight: bold;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.food-detail {
+  font-size: 22rpx;
+  color: #999999;
+}
+
+.food-nutrients {
+  display: flex;
+  gap: 16rpx;
+  margin-right: 20rpx;
+}
+
+.nutrient {
+  font-size: 20rpx;
+  color: #666666;
+  background: #F8F8F8;
+  padding: 4rpx 12rpx;
+  border-radius: 8rpx;
+}
+
+.food-actions {
+  flex-shrink: 0;
+}
+
+.action-btn {
+  font-size: 22rpx;
+  color: #FF6B6B;
+  padding: 8rpx 16rpx;
+  background: rgba(255, 107, 107, 0.1);
+  border-radius: 20rpx;
+}
+
+/* 添加食物按钮样式 */
+.add-food-section {
+  padding: 32rpx;
+  text-align: center;
+}
+
+.add-food-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 24rpx 48rpx;
+  background: #FF6B6B;
+  color: #FFFFFF;
+  border-radius: 50rpx;
+  font-size: 28rpx;
+}
+
+.add-icon {
+  font-size: 32rpx;
+  margin-right: 12rpx;
+}
+
+/* 快速记录样式 */
+.quick-record {
+  background: #FFFFFF;
+  margin-top: 24rpx;
+  padding: 32rpx;
+}
+
+.section-header {
+  margin-bottom: 24rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333333;
+}
+
+.quick-actions {
+  display: flex;
+  gap: 32rpx;
+}
+
+.quick-item {
+  flex: 1;
+  text-align: center;
+  padding: 32rpx 24rpx;
+  background: #F8F8F8;
+  border-radius: 20rpx;
+  transition: all 0.3s ease;
+}
+
+.quick-item:active {
+  background: #F0F0F0;
+  transform: translateY(4rpx);
+}
+
+.quick-icon {
+  font-size: 48rpx;
+  margin-bottom: 16rpx;
+}
+
+.quick-text {
+  font-size: 24rpx;
+  color: #666666;
+}
+
+/* 模态框样式 */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: #FFFFFF;
+  border-radius: 20rpx;
+  width: 80%;
+  max-width: 600rpx;
+  max-height: 80%;
+  overflow: hidden;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 32rpx;
+  border-bottom: 1rpx solid #F0F0F0;
+}
+
+.modal-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333333;
+}
+
+.modal-close {
+  font-size: 40rpx;
+  color: #999999;
+  padding: 8rpx;
+}
+
+.modal-body {
+  padding: 32rpx;
+  max-height: 400rpx;
+  overflow-y: auto;
+}
+
+.form-group {
+  margin-bottom: 32rpx;
+}
+
+.form-label {
+  font-size: 28rpx;
+  color: #333333;
+  display: block;
+  margin-bottom: 16rpx;
+}
+
+.form-input {
+  width: 100%;
+  padding: 20rpx;
+  border: 1rpx solid #E0E0E0;
+  border-radius: 10rpx;
+  font-size: 28rpx;
+  color: #333333;
+}
+
+.modal-footer {
+  display: flex;
+  gap: 20rpx;
+  padding: 32rpx;
+  border-top: 1rpx solid #F0F0F0;
+}
+
+.btn-cancel,
+.btn-confirm {
+  flex: 1;
+  padding: 24rpx;
+  border-radius: 10rpx;
+  font-size: 28rpx;
+  text-align: center;
+}
+
+.btn-cancel {
+  background: #F8F8F8;
+  color: #666666;
+}
+
+.btn-confirm {
+  background: #FF6B6B;
+  color: #FFFFFF;
+}
+
+/* 相机模态框样式 */
+.camera-modal {
+  width: 90%;
+  max-width: 700rpx;
+}
+
+.camera {
+  width: 100%;
+  height: 400rpx;
+  margin-bottom: 32rpx;
+}
+
+.camera-actions {
+  text-align: center;
+}
+
+.btn-capture {
+  background: #FF6B6B;
+  color: #FFFFFF;
+  padding: 24rpx 48rpx;
+  border-radius: 50rpx;
+  font-size: 28rpx;
+}
+
+/* 响应式调整 */
+@media (max-width: 750rpx) {
+  .date-header,
+  .diet-summary,
+  .progress-section {
+    padding: 24rpx;
+  }
+  
+  .food-list {
+    padding: 0 24rpx;
+  }
+  
+  .quick-record {
+    padding: 24rpx;
+  }
+  
+  .quick-actions {
+    gap: 24rpx;
+  }
+  
+  .modal-content {
+    width: 90%;
+  }
+  
+  .modal-header,
+  .modal-body,
+  .modal-footer {
+    padding: 24rpx;
+  }
+}

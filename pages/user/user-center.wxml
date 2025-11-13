@@ -1,0 +1,218 @@
+<!--pages/user/user-center.wxml-->
+<view class="container">
+  <!-- 用户信息头部 -->
+  <view class="user-header">
+    <view class="user-avatar-section">
+      <image class="user-avatar" src="{{userInfo.avatarUrl || '/images/default-avatar.png'}}" mode="aspectFill"></image>
+      <view class="user-info">
+        <text class="user-name">{{userInfo.nickName || '未登录用户'}}</text>
+        <text class="user-desc">{{userDesc}}</text>
+      </view>
+    </view>
+    <view class="user-stats">
+      <view class="stat-item">
+        <text class="stat-value">{{stats.recipeCount}}</text>
+        <text class="stat-label">收藏菜谱</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value">{{stats.continuousDays}}</text>
+        <text class="stat-label">连续记录</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value">{{stats.healthScore}}</text>
+        <text class="stat-label">健康评分</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 健康数据卡片 -->
+  <view class="health-card">
+    <view class="card-header">
+      <text class="card-title">健康数据</text>
+      <text class="card-action" bindtap="editHealthData">编辑</text>
+    </view>
+    <view class="health-data">
+      <view class="data-item">
+        <text class="data-label">身高</text>
+        <text class="data-value">{{healthData.height || '未设置'}} cm</text>
+      </view>
+      <view class="data-item">
+        <text class="data-label">体重</text>
+        <text class="data-value">{{healthData.weight || '未设置'}} kg</text>
+      </view>
+      <view class="data-item">
+        <text class="data-label">BMI</text>
+        <text class="data-value">{{healthData.bmi || '未计算'}}</text>
+      </view>
+      <view class="data-item">
+        <text class="data-label">目标热量</text>
+        <text class="data-value">{{healthData.calorieGoal || 2000}} kcal/天</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 功能菜单 -->
+  <view class="menu-section">
+    <view class="menu-group">
+      <view class="menu-item" bindtap="goToFamilyGroup">
+        <view class="menu-icon">👨‍👩‍👧‍👦</view>
+        <text class="menu-text">家庭组</text>
+        <text class="menu-arrow">></text>
+      </view>
+      <view class="menu-item" bindtap="goToHealthData">
+        <view class="menu-icon">📊</view>
+        <text class="menu-text">健康数据</text>
+        <text class="menu-arrow">></text>
+      </view>
+      <view class="menu-item" bindtap="goToCollection">
+        <view class="menu-icon">❤️</view>
+        <text class="menu-text">我的收藏</text>
+        <text class="menu-arrow">></text>
+      </view>
+    </view>
+
+    <view class="menu-group">
+      <view class="menu-item" bindtap="goToShoppingList">
+        <view class="menu-icon">🛒</view>
+        <text class="menu-text">采购清单</text>
+        <text class="menu-arrow">></text>
+      </view>
+      <view class="menu-item" bindtap="goToIngredients">
+        <view class="menu-icon">🥬</view>
+        <text class="menu-text">食材管理</text>
+        <text class="menu-arrow">></text>
+      </view>
+      <view class="menu-item" bindtap="goToHistory">
+        <view class="menu-icon">📅</view>
+        <text class="menu-text">历史记录</text>
+        <text class="menu-arrow">></text>
+      </view>
+    </view>
+
+    <view class="menu-group">
+      <view class="menu-item" bindtap="goToSettings">
+        <view class="menu-icon">⚙️</view>
+        <text class="menu-text">设置</text>
+        <text class="menu-arrow">></text>
+      </view>
+      <view class="menu-item" bindtap="goToFeedback">
+        <view class="menu-icon">💬</view>
+        <text class="menu-text">意见反馈</text>
+        <text class="menu-arrow">></text>
+      </view>
+      <view class="menu-item" bindtap="goToAbout">
+        <view class="menu-icon">ℹ️</view>
+        <text class="menu-text">关于我们</text>
+        <text class="menu-arrow">></text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 登录/退出按钮 -->
+  <view class="action-section">
+    <button 
+      class="action-btn {{isLogin ? 'logout' : 'login'}}" 
+      bindtap="{{isLogin ? 'logout' : 'login'}}"
+    >
+      {{isLogin ? '退出登录' : '微信登录'}}
+    </button>
+  </view>
+
+  <!-- 健康数据编辑模态框 -->
+  <view class="modal" wx:if="{{showHealthModal}}">
+    <view class="modal-content">
+      <view class="modal-header">
+        <text class="modal-title">编辑健康数据</text>
+        <text class="modal-close" bindtap="hideHealthModal">×</text>
+      </view>
+      
+      <view class="modal-body">
+        <view class="form-group">
+          <text class="form-label">身高(cm)</text>
+          <input 
+            class="form-input" 
+            type="number" 
+            placeholder="请输入身高" 
+            value="{{editHealthData.height}}"
+            bindinput="onHeightInput"
+          />
+        </view>
+        
+        <view class="form-group">
+          <text class="form-label">体重(kg)</text>
+          <input 
+            class="form-input" 
+            type="number" 
+            placeholder="请输入体重" 
+            value="{{editHealthData.weight}}"
+            bindinput="onWeightInput"
+          />
+        </view>
+        
+        <view class="form-group">
+          <text class="form-label">年龄</text>
+          <input 
+            class="form-input" 
+            type="number" 
+            placeholder="请输入年龄" 
+            value="{{editHealthData.age}}"
+            bindinput="onAgeInput"
+          />
+        </view>
+        
+        <view class="form-group">
+          <text class="form-label">性别</text>
+          <view class="gender-select">
+            <text 
+              class="gender-option {{editHealthData.gender === 'male' ? 'active' : ''}}" 
+              bindtap="selectGender" 
+              data-gender="male"
+            >
+              男
+            </text>
+            <text 
+              class="gender-option {{editHealthData.gender === 'female' ? 'active' : ''}}" 
+              bindtap="selectGender" 
+              data-gender="female"
+            >
+              女
+            </text>
+          </view>
+        </view>
+        
+        <view class="form-group">
+          <text class="form-label">活动水平</text>
+          <picker 
+            range="{{activityLevels}}" 
+            value="{{activityIndex}}" 
+            bindchange="onActivityChange"
+          >
+            <view class="picker">
+              {{activityLevels[editHealthData.activityLevel] || '请选择'}}
+            </view>
+          </picker>
+        </view>
+        
+        <view class="form-group">
+          <text class="form-label">健康目标</text>
+          <view class="goal-tags">
+            <text 
+              class="goal-tag {{editHealthData.goals.includes(item) ? 'active' : ''}}" 
+              wx:for="{{healthGoals}}" 
+              wx:key="*this"
+              bindtap="toggleGoal"
+              data-goal="{{item}}"
+            >
+              {{item}}
+            </text>
+          </view>
+        </view>
+      </view>
+      
+      <view class="modal-footer">
+        <button class="btn-cancel" bindtap="hideHealthModal">取消</button>
+        <button class="btn-confirm" bindtap="saveHealthData">保存</button>
+      </view>
+    </view>
+  </view>
+</view>

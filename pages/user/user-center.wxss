@@ -1,0 +1,381 @@
+/* pages/user/user-center.wxss */
+
+.container {
+  min-height: 100vh;
+  background: #F5F5F5;
+  padding: 0;
+}
+
+/* 用户头部样式 */
+.user-header {
+  background: linear-gradient(135deg, #FF6B6B 0%, #FF8E8E 100%);
+  padding: 40rpx 32rpx 32rpx;
+  color: #FFFFFF;
+}
+
+.user-avatar-section {
+  display: flex;
+  align-items: center;
+  margin-bottom: 32rpx;
+}
+
+.user-avatar {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  border: 4rpx solid rgba(255, 255, 255, 0.3);
+}
+
+.user-info {
+  margin-left: 24rpx;
+  flex: 1;
+}
+
+.user-name {
+  font-size: 36rpx;
+  font-weight: bold;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.user-desc {
+  font-size: 24rpx;
+  opacity: 0.8;
+}
+
+.user-stats {
+  display: flex;
+  justify-content: space-between;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 20rpx;
+  padding: 24rpx;
+  backdrop-filter: blur(10rpx);
+}
+
+.stat-item {
+  text-align: center;
+  flex: 1;
+}
+
+.stat-value {
+  font-size: 32rpx;
+  font-weight: bold;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.stat-label {
+  font-size: 22rpx;
+  opacity: 0.8;
+}
+
+/* 健康数据卡片样式 */
+.health-card {
+  background: #FFFFFF;
+  margin: 24rpx 32rpx;
+  border-radius: 20rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 32rpx 32rpx 24rpx;
+  border-bottom: 1rpx solid #F0F0F0;
+}
+
+.card-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333333;
+}
+
+.card-action {
+  font-size: 24rpx;
+  color: #FF6B6B;
+}
+
+.health-data {
+  padding: 24rpx 32rpx 32rpx;
+}
+
+.data-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid #F8F8F8;
+}
+
+.data-item:last-child {
+  border-bottom: none;
+}
+
+.data-label {
+  font-size: 26rpx;
+  color: #666666;
+}
+
+.data-value {
+  font-size: 26rpx;
+  color: #333333;
+  font-weight: bold;
+}
+
+/* 菜单区域样式 */
+.menu-section {
+  margin: 0 32rpx 32rpx;
+}
+
+.menu-group {
+  background: #FFFFFF;
+  border-radius: 20rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  padding: 32rpx;
+  border-bottom: 1rpx solid #F0F0F0;
+  transition: all 0.3s ease;
+}
+
+.menu-item:active {
+  background: #F8F8F8;
+}
+
+.menu-item:last-child {
+  border-bottom: none;
+}
+
+.menu-icon {
+  font-size: 36rpx;
+  margin-right: 24rpx;
+  width: 48rpx;
+  text-align: center;
+}
+
+.menu-text {
+  flex: 1;
+  font-size: 28rpx;
+  color: #333333;
+}
+
+.menu-arrow {
+  font-size: 24rpx;
+  color: #999999;
+}
+
+/* 操作按钮区域 */
+.action-section {
+  padding: 0 32rpx 40rpx;
+}
+
+.action-btn {
+  width: 100%;
+  padding: 28rpx;
+  border-radius: 50rpx;
+  font-size: 32rpx;
+  font-weight: bold;
+  border: none;
+  transition: all 0.3s ease;
+}
+
+.action-btn.login {
+  background: #FF6B6B;
+  color: #FFFFFF;
+}
+
+.action-btn.logout {
+  background: #F8F8F8;
+  color: #FF6B6B;
+}
+
+.action-btn:active {
+  transform: translateY(4rpx);
+}
+
+/* 模态框样式 */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: #FFFFFF;
+  border-radius: 20rpx;
+  width: 80%;
+  max-width: 600rpx;
+  max-height: 80%;
+  overflow: hidden;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 32rpx;
+  border-bottom: 1rpx solid #F0F0F0;
+}
+
+.modal-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333333;
+}
+
+.modal-close {
+  font-size: 40rpx;
+  color: #999999;
+  padding: 8rpx;
+}
+
+.modal-body {
+  padding: 32rpx;
+  max-height: 500rpx;
+  overflow-y: auto;
+}
+
+.form-group {
+  margin-bottom: 32rpx;
+}
+
+.form-label {
+  font-size: 28rpx;
+  color: #333333;
+  display: block;
+  margin-bottom: 16rpx;
+  font-weight: bold;
+}
+
+.form-input {
+  width: 100%;
+  padding: 20rpx;
+  border: 1rpx solid #E0E0E0;
+  border-radius: 10rpx;
+  font-size: 28rpx;
+  color: #333333;
+  background: #F8F8F8;
+}
+
+.gender-select {
+  display: flex;
+  gap: 20rpx;
+}
+
+.gender-option {
+  flex: 1;
+  text-align: center;
+  padding: 20rpx;
+  background: #F8F8F8;
+  border-radius: 10rpx;
+  font-size: 28rpx;
+  color: #666666;
+  transition: all 0.3s ease;
+}
+
+.gender-option.active {
+  background: #FF6B6B;
+  color: #FFFFFF;
+}
+
+.picker {
+  padding: 20rpx;
+  background: #F8F8F8;
+  border-radius: 10rpx;
+  font-size: 28rpx;
+  color: #333333;
+}
+
+.goal-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.goal-tag {
+  padding: 16rpx 24rpx;
+  background: #F8F8F8;
+  border-radius: 30rpx;
+  font-size: 24rpx;
+  color: #666666;
+  transition: all 0.3s ease;
+}
+
+.goal-tag.active {
+  background: #FF6B6B;
+  color: #FFFFFF;
+}
+
+.modal-footer {
+  display: flex;
+  gap: 20rpx;
+  padding: 32rpx;
+  border-top: 1rpx solid #F0F0F0;
+}
+
+.btn-cancel,
+.btn-confirm {
+  flex: 1;
+  padding: 24rpx;
+  border-radius: 10rpx;
+  font-size: 28rpx;
+  text-align: center;
+  border: none;
+}
+
+.btn-cancel {
+  background: #F8F8F8;
+  color: #666666;
+}
+
+.btn-confirm {
+  background: #FF6B6B;
+  color: #FFFFFF;
+}
+
+/* 响应式调整 */
+@media (max-width: 750rpx) {
+  .user-header {
+    padding: 32rpx 24rpx 24rpx;
+  }
+  
+  .health-card {
+    margin: 20rpx 24rpx;
+  }
+  
+  .menu-section {
+    margin: 0 24rpx 24rpx;
+  }
+  
+  .action-section {
+    padding: 0 24rpx 32rpx;
+  }
+  
+  .menu-item {
+    padding: 28rpx 24rpx;
+  }
+  
+  .modal-content {
+    width: 90%;
+  }
+  
+  .modal-header,
+  .modal-body,
+  .modal-footer {
+    padding: 24rpx;
+  }
+}

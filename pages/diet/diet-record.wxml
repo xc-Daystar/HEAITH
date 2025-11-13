@@ -1,0 +1,207 @@
+<!--pages/diet/diet-record.wxml-->
+<view class="container">
+  <!-- 日期选择器 -->
+  <view class="date-header">
+    <view class="date-picker">
+      <text class="date-btn" bindtap="prevDay">◀</text>
+      <text class="date-text">{{currentDate}}</text>
+      <text class="date-btn" bindtap="nextDay">▶</text>
+    </view>
+    <text class="today-btn" bindtap="goToToday">今天</text>
+  </view>
+
+  <!-- 饮食统计 -->
+  <view class="diet-summary">
+    <view class="summary-item">
+      <text class="summary-value">{{totalCalories}}</text>
+      <text class="summary-label">总热量(kcal)</text>
+    </view>
+    <view class="summary-item">
+      <text class="summary-value">{{totalProtein}}</text>
+      <text class="summary-label">蛋白质(g)</text>
+    </view>
+    <view class="summary-item">
+      <text class="summary-value">{{totalCarbs}}</text>
+      <text class="summary-label">碳水(g)</text>
+    </view>
+    <view class="summary-item">
+      <text class="summary-value">{{totalFat}}</text>
+      <text class="summary-label">脂肪(g)</text>
+    </view>
+  </view>
+
+  <!-- 进度条 -->
+  <view class="progress-section">
+    <view class="progress-item">
+      <view class="progress-header">
+        <text class="progress-label">热量目标</text>
+        <text class="progress-value">{{totalCalories}}/{{calorieGoal}} kcal</text>
+      </view>
+      <view class="progress-bar">
+        <view class="progress-fill" style="width: {{calorieProgress}}%"></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 餐次记录 -->
+  <view class="meal-section">
+    <view class="meal-tabs">
+      <text 
+        class="meal-tab {{activeMeal === 'breakfast' ? 'active' : ''}}" 
+        bindtap="switchMeal" 
+        data-meal="breakfast"
+      >
+        早餐
+      </text>
+      <text 
+        class="meal-tab {{activeMeal === 'lunch' ? 'active' : ''}}" 
+        bindtap="switchMeal" 
+        data-meal="lunch"
+      >
+        午餐
+      </text>
+      <text 
+        class="meal-tab {{activeMeal === 'dinner' ? 'active' : ''}}" 
+        bindtap="switchMeal" 
+        data-meal="dinner"
+      >
+        晚餐
+      </text>
+      <text 
+        class="meal-tab {{activeMeal === 'snack' ? 'active' : ''}}" 
+        bindtap="switchMeal" 
+        data-meal="snack"
+      >
+        加餐
+      </text>
+    </view>
+
+    <!-- 餐次内容 -->
+    <view class="meal-content">
+      <!-- 食物列表 -->
+      <view class="food-list">
+        <view 
+          class="food-item" 
+          wx:for="{{currentMealFoods}}" 
+          wx:key="id"
+          bindtap="editFood"
+          data-id="{{item.id}}"
+        >
+          <view class="food-info">
+            <text class="food-name">{{item.name}}</text>
+            <text class="food-detail">{{item.calories}}kcal | {{item.weight}}g</text>
+          </view>
+          <view class="food-nutrients">
+            <text class="nutrient">P:{{item.protein}}g</text>
+            <text class="nutrient">C:{{item.carbs}}g</text>
+            <text class="nutrient">F:{{item.fat}}g</text>
+          </view>
+          <view class="food-actions">
+            <text class="action-btn" bindtap="deleteFood" data-id="{{item.id}}">删除</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 添加食物按钮 -->
+      <view class="add-food-section">
+        <view class="add-food-btn" bindtap="showAddFoodModal">
+          <text class="add-icon">+</text>
+          <text class="add-text">添加食物</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 快速记录 -->
+  <view class="quick-record">
+    <view class="section-header">
+      <text class="section-title">快速记录</text>
+    </view>
+    <view class="quick-actions">
+      <view class="quick-item" bindtap="takePhoto">
+        <view class="quick-icon">📷</view>
+        <text class="quick-text">拍照识别</text>
+      </view>
+      <view class="quick-item" bindtap="scanBarcode">
+        <view class="quick-icon">📱</view>
+        <text class="quick-text">扫码识别</text>
+      </view>
+      <view class="quick-item" bindtap="showCommonFoods">
+        <view class="quick-icon">🍎</view>
+        <text class="quick-text">常用食物</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 添加食物模态框 -->
+  <view class="modal" wx:if="{{showAddFoodModal}}">
+    <view class="modal-content">
+      <view class="modal-header">
+        <text class="modal-title">添加食物</text>
+        <text class="modal-close" bindtap="hideAddFoodModal">×</text>
+      </view>
+      
+      <view class="modal-body">
+        <view class="form-group">
+          <text class="form-label">食物名称</text>
+          <input 
+            class="form-input" 
+            placeholder="输入食物名称" 
+            value="{{newFood.name}}"
+            bindinput="onFoodNameInput"
+          />
+        </view>
+        
+        <view class="form-group">
+          <text class="form-label">重量(g)</text>
+          <input 
+            class="form-input" 
+            type="number" 
+            placeholder="输入重量" 
+            value="{{newFood.weight}}"
+            bindinput="onFoodWeightInput"
+          />
+        </view>
+        
+        <view class="form-group">
+          <text class="form-label">热量(kcal)</text>
+          <input 
+            class="form-input" 
+            type="number" 
+            placeholder="输入热量" 
+            value="{{newFood.calories}}"
+            bindinput="onFoodCaloriesInput"
+          />
+        </view>
+      </view>
+      
+      <view class="modal-footer">
+        <button class="btn-cancel" bindtap="hideAddFoodModal">取消</button>
+        <button class="btn-confirm" bindtap="addFood">确认添加</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 拍照识别模态框 -->
+  <view class="modal" wx:if="{{showCameraModal}}">
+    <view class="modal-content camera-modal">
+      <view class="modal-header">
+        <text class="modal-title">拍照识别食物</text>
+        <text class="modal-close" bindtap="hideCameraModal">×</text>
+      </view>
+      
+      <view class="modal-body">
+        <camera 
+          device-position="back" 
+          flash="off" 
+          class="camera"
+          binderror="onCameraError"
+        ></camera>
+        
+        <view class="camera-actions">
+          <button class="btn-capture" bindtap="takePicture">拍照</button>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

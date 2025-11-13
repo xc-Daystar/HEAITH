@@ -1,0 +1,89 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/recipe/recipe-list",
+    "pages/recipe/recipe-detail",
+    "pages/diet/diet-record",
+    "pages/diet/diet-analysis",
+    "pages/ingredients/ingredients-manage",
+    "pages/ingredients/shopping-list",
+    "pages/user/user-center",
+    "pages/user/family-group",
+    "pages/user/health-data"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#FF6B6B",
+    "navigationBarTitleText": "智能菜谱推荐",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#F5F5F5"
+  },
+  "tabBar": {
+    "color": "#666666",
+    "selectedColor": "#FF6B6B",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/recipe/recipe-list",
+        "text": "菜谱"
+      },
+      {
+        "pagePath": "pages/diet/diet-record",
+        "text": "饮食"
+      },
+      {
+        "pagePath": "pages/user/user-center",
+        "text": "我的"
+      }
+    ]
+  },
+  "permission": {
+    "scope.userLocation": {
+      "desc": "你的位置信息将用于推荐附近食材和餐厅"
+    },
+    "scope.camera": {
+      "desc": "需要访问你的摄像头进行食物拍照识别"
+    },
+    "scope.writePhotosAlbum": {
+      "desc": "需要保存菜谱海报到你的相册"
+    }
+  },
+  "requiredPrivateInfos": ["getLocation"],
+  "useExtendedLib": {
+    "weui": true
+  },
+  "subpackages": [
+    {
+      "root": "packageA",
+      "pages": [
+        "pages/community/community",
+        "pages/community/recipe-share"
+      ],
+      "name": "community"
+    },
+    {
+      "root": "packageB", 
+      "pages": [
+        "pages/history/history-data",
+        "pages/history/nutrition-analysis"
+      ],
+      "name": "history"
+    }
+  ],
+  "preloadRule": {
+    "pages/index/index": {
+      "network": "all",
+      "packages": ["community", "history"]
+    }
+  },
+  "networkTimeout": {
+    "request": 10000,
+    "downloadFile": 10000
+  },
+  "debug": true
+}
